@@ -1,0 +1,30 @@
+type,value,context,confidence
+sha256,742274d37371c336d0b1823f321a5b6080dfb9932ee7c23d20aaa3f4315f6e29,JevilRATSample.jar (trojanized Clumps Fabric mod),high
+sha256,447256194f8c3c94a19a90b99c999811e6bbaf0a39297b94b4cedad3a49a3533,JevilSample.exe (native stager),high
+sha256,e6178fe78e8bb101116deb2646d4cd763ceb9bc25c569750d0519f12543b40dd,stage2_payload.class (decrypted embedded bootstrap),high
+domain,hostcon.st,campaign infrastructure (c2. + assets. subdomains),high
+domain,hardcap.dev,secondary infrastructure (from signed chain config),high
+domain,c2.hostcon.st,Java boot-beacon endpoint + EXE C2 base,high
+domain,assets.hostcon.st,Java stage-3 class distribution,high
+domain,c2.hardcap.dev,Java C2 (blockchain config),high
+domain,assets.hardcap.dev,Java assets (blockchain config),high
+url,https://assets.hostcon.st/M4uSO1T3j1GZ4GrCRYRATGfR/ozucl0k5jn63i4bn,Java stage-3 class download (campaign ID fictionalized),high
+url,https://c2.hostcon.st/M4uSO1T3j1GZ4GrCRYRATGfR/6lpakyvfydki2he,Java {"stage":"boot"} error beacon (campaign ID fictionalized),high
+url,https://c2.hostcon.st/7LcIJjJpF4hpIH6kODvlHRjvbEbprp6S/pull,EXE container pull (base+/pull) (campaign ID fictionalized),high
+url,https://c2.hostcon.st/7LcIJjJpF4hpIH6kODvlHRjvbEbprp6S/conqezimmeoz,EXE telemetry POST endpoint (campaign ID fictionalized),high
+eth_contract,0xed3709dcacaa14f58d7cc613bac846ea0e28f907,Polygon (chain 137) JVR2 config contract - LIVE,high
+string,checksum_7deb54,JSON blob key + SHA-256 keystream key (stage-2 decryption),high
+string,JVR2,signed config record magic,high
+string,JVS1,named-section container magic (EXE),high
+string,JVL2,embedded record magic inside JVS1,high
+guid,{BE4A22DA-19D8-404C-BBE0-6B3D77ABC49B},named shared section Local\{...}.s,high
+string,65fab0606e8cabbf1e1573a6da2f5e9ce1e0b91296436caa7dc6dcc2815c4b5f,EXE AES-256 key seed (hex in config),high
+pubkey_ec_p256,4757896ff617661d11fec8adb65b706a99529621fed692b046e1bc30ad478a2a4f10415dbb6ea424cf15ecb30b4299bb49b30815e5d78cd8d7d098a0a6c9a2aa,campaign ECDSA key (verifies blockchain config),high
+string,65fab060...,EXE AES-256 key seed,high
+hash_seed,0x6B4EB4E2,FNV-1a API-hash seed (EXE),high
+user_agent,Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36,fixed UA used by both samples,high
+mutex_or_section,Local\{BE4A22DA-19D8-404C-BBE0-6B3D77ABC49B}.s,named file mapping for JVS1 container hand-off,high
+filename,JevilRATSample.jar,dropped trojanized Minecraft mod,high
+filename,JevilSample.exe,dropped native stager,high
+string,clumps-cache,stage-2 daemon thread name (Java),high
+string,{"stage":"boot"} / {"stage":"exe"},telemetry JSON formats,high
